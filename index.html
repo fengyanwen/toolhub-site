@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolHub - 免费在线工具合集</title>
+    <meta name="description" content="免费在线工具：图片压缩、颜色提取、字数统计、BMI计算、密码生成、Markdown预览等">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🧰 <span>ToolHub</span></h1>
+            <p class="tagline">免费在线工具 · 无需下载 · 即开即用</p>
+        </div>
+    </header>
+
+    <!-- Tool Tabs -->
+    <nav class="tools-nav">
+        <div class="container">
+            <button class="tool-tab active" data-tool="image-compress">🖼️ 图片压缩</button>
+            <button class="tool-tab" data-tool="color-palette">🎨 色板提取</button>
+            <button class="tool-tab" data-tool="word-counter">📝 字数统计</button>
+            <button class="tool-tab" data-tool="password-gen">🔐 密码生成</button>
+            <button class="tool-tab" data-tool="bmi-calc">⚖️ BMI计算</button>
+            <button class="tool-tab" data-tool="url-codec">🔗 URL编解码</button>
+            <button class="tool-tab" data-tool="markdown">📄 Markdown预览</button>
+        </div>
+    </nav>
+
+    <!-- Tool Panels -->
+    <main class="container">
+        <!-- Image Compress -->
+        <section class="tool-panel active" id="image-compress">
+            <h2>🖼️ 图片压缩</h2>
+            <p>在浏览器本地压缩图片，不上传服务器，安全快速</p>
+            <div class="upload-zone" id="compress-drop">
+                <div class="upload-hint">
+                    <span class="upload-icon">📁</span>
+                    <p>拖拽图片到这里，或点击选择</p>
+                    <input type="file" accept="image/*" id="compress-input" hidden>
+                </div>
+            </div>
+            <div class="controls" id="compress-controls" style="display:none">
+                <label>压缩质量: <input type="range" id="quality" min="10" max="100" value="70"> <span id="quality-val">70%</span></label>
+                <div class="preview-row">
+                    <div class="preview-box">
+                        <p class="preview-label">原图</p>
+                        <img id="compress-original" alt="原图">
+                        <p id="original-size"></p>
+                    </div>
+                    <div class="preview-box">
+                        <p class="preview-label">压缩后</p>
+                        <img id="compress-result" alt="压缩后">
+                        <p id="result-size"></p>
+                        <button class="btn-primary" id="download-compressed">⬇️ 下载</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="tool-panel" id="color-palette">
+            <h2>🎨 色板提取</h2>
+            <p>从图片中提取主要颜色，生成配色方案</p>
+            <div class="upload-zone" id="palette-drop">
+                <div class="upload-hint">
+                    <span class="upload-icon">📁</span>
+                    <p>拖拽图片到这里提取颜色</p>
+                    <input type="file" accept="image/*" id="palette-input" hidden>
+                </div>
+            </div>
+            <div class="palette-row" id="palette-row">
+                <div class="palette-img-box">
+                    <img id="palette-img" alt="选择的图片" style="display:none">
+                </div>
+                <div class="palette-colors" id="palette-colors"></div>
+            </div>
+        </section>
+
+        <!-- Word Counter -->
+        <section class="tool-panel" id="word-counter">
+            <h2>📝 字数统计</h2>
+            <p>统计中文、英文、标点符号数量</p>
+            <textarea id="word-input" placeholder="在这里输入或粘贴文字..."></textarea>
+            <div class="stats-row" id="word-stats">
+                <div class="stat-card"><span class="stat-num" id="count-chars">0</span>总字符</div>
+                <div class="stat-card"><span class="stat-num" id="count-words">0</span>中文字</div>
+                <div class="stat-card"><span class="stat-num" id="count-en">0</span>英文单词</div>
+                <div class="stat-card"><span class="stat-num" id="count-lines">0</span>行数</div>
+                <div class="stat-card"><span class="stat-num" id="count-para">0</span>段落</div>
+            </div>
+        </section>
+
+        <!-- Password Generator -->
+        <section class="tool-panel" id="password-gen">
+            <h2>🔐 随机密码生成</h2>
+            <p>生成强密码，保护你的账户安全</p>
+            <div class="pw-controls">
+                <label>密码长度: <input type="range" id="pw-length" min="8" max="64" value="16"> <span id="pw-length-val">16</span></label>
+                <label><input type="checkbox" id="pw-upper" checked> 大写字母 (A-Z)</label>
+                <label><input type="checkbox" id="pw-lower" checked> 小写字母 (a-z)</label>
+                <label><input type="checkbox" id="pw-number" checked> 数字 (0-9)</label>
+                <label><input type="checkbox" id="pw-symbol" checked> 特殊符号 (!@#$)</label>
+            </div>
+            <div class="pw-output-row">
+                <input type="text" id="pw-output" readonly placeholder="点击生成密码">
+                <button class="btn-primary" id="pw-generate">🎲 生成</button>
+                <button class="btn-secondary" id="pw-copy">📋 复制</button>
+            </div>
+            <p class="pw-strength" id="pw-strength"></p>
+        </section>
+
+        <!-- BMI Calculator -->
+        <section class="tool-panel" id="bmi-calc">
+            <h2>⚖️ BMI 身体质量指数</h2>
+            <p>评估你的体重是否在健康范围内</p>
+            <div class="bmi-form">
+                <div class="input-group">
+                    <label>身高 (cm)</label>
+                    <input type="number" id="bmi-height" placeholder="例如: 170" min="50" max="250">
+                </div>
+                <div class="input-group">
+                    <label>体重 (kg)</label>
+                    <input type="number" id="bmi-weight" placeholder="例如: 65" min="10" max="300">
+                </div>
+                <button class="btn-primary" id="bmi-calc-btn">计算 BMI</button>
+            </div>
+            <div class="bmi-result" id="bmi-result" style="display:none">
+                <div class="bmi-value" id="bmi-value"></div>
+                <div class="bmi-level" id="bmi-level"></div>
+                <div class="bmi-bar"><div class="bmi-fill" id="bmi-fill"></div></div>
+            </div>
+        </section>
+
+        <!-- URL Codec -->
+        <section class="tool-panel" id="url-codec">
+            <h2>🔗 URL 编码/解码</h2>
+            <p>对 URL 中的特殊字符进行编码或解码</p>
+            <textarea id="url-input" placeholder="输入要编码或解码的 URL 文本..."></textarea>
+            <div class="btn-row">
+                <button class="btn-primary" id="url-encode">🔒 编码 (Encode)</button>
+                <button class="btn-secondary" id="url-decode">🔓 解码 (Decode)</button>
+                <button class="btn-secondary" id="url-copy">📋 复制结果</button>
+            </div>
+            <textarea id="url-output" placeholder="结果将显示在这里..." readonly></textarea>
+        </section>
+
+        <!-- Markdown Preview -->
+        <section class="tool-panel" id="markdown">
+            <h2>📄 Markdown 预览</h2>
+            <p>实时预览 Markdown 渲染效果</p>
+            <div class="md-container">
+                <div class="md-pane">
+                    <h3>编辑</h3>
+                    <textarea id="md-input" placeholder="# 请输入 Markdown...&#10;&#10;## 标题&#10;&#10;**粗体** *斜体*&#10;&#10;- 列表项&#10;- 列表项&#10;&#10;[链接](https://example.com)&#10;&#10;> 引用文字"></textarea>
+                </div>
+                <div class="md-pane">
+                    <h3>预览</h3>
+                    <div id="md-preview" class="md-preview"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>🧰 ToolHub - 免费在线工具合集 | 所有处理在浏览器完成，数据不上传</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
